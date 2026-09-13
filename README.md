@@ -526,3 +526,5 @@ This fork is consumed as a user-scope Claude Code plugin from a local marketplac
 
 - `hooks/hooks.json` removed: the upstream PostToolUse schema hook ran on every Edit/Write of `.tsx`/`.vue`/`.html` in every project. `hooks/validate-schema.py` stays available for on-demand or project-scoped use.
 - The "Community Footer" section removed from `skills/seo/SKILL.md`: deliverables are client-facing and carry no third-party promotion.
+
+Running the test suite from inside a Claude Code session: unset the pinned runtime dir first (`env -u CLAUDE_SEO_DATA_DIR python -m pytest`), otherwise `tests/test_runtime.py` writes into the live runtime.
