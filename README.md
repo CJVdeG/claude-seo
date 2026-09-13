@@ -519,3 +519,10 @@ Built by **[Agrici Daniel](https://agricidaniel.com/about)**, AI Workflow Archit
 - [AI Marketing Hub Pro](https://www.skool.com/ai-marketing-hub-pro): Pro community, early access to this skill
 - [YouTube](https://www.youtube.com/@AgriciDaniel): tutorials and demos
 - [GitHub](https://github.com/AgriciDaniel): all open-source tools
+
+## Fork notes (CJVdeG)
+
+This fork is consumed as a user-scope Claude Code plugin from a local marketplace. Two deliberate deviations from upstream, re-applied after every `git merge upstream/main`:
+
+- `hooks/hooks.json` removed: the upstream PostToolUse schema hook ran on every Edit/Write of `.tsx`/`.vue`/`.html` in every project. `hooks/validate-schema.py` stays available for on-demand or project-scoped use.
+- The "Community Footer" section removed from `skills/seo/SKILL.md`: deliverables are client-facing and carry no third-party promotion.
