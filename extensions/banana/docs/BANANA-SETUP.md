@@ -31,7 +31,7 @@ add to `~/.claude.json`:
 
 Scripted setup helper:
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run --extension banana setup_mcp.py --key YOUR_KEY
+printf '%s\n' "$GOOGLE_AI_API_KEY" | "${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run --extension banana setup_mcp.py --key-stdin
 ```
 
 ## Verifying Installation
@@ -62,11 +62,11 @@ Or check manually:
 - The safety filter flagged your prompt (often a false positive)
 - Claude will suggest rephrased alternatives automatically
 - Common triggers: certain color descriptions, implied scenarios
-- See `references/prompt-engineering.md` Safety Rephrase section
+- See `references/prompt-adaptation-safety.md` (Safety Filter Rephrase Strategies)
 
 ### "Node.js version too old"
-- Requires Node.js 20+
-- Update via nvm: `nvm install 20 && nvm use 20`
+- Requires Node.js 22+
+- Update via nvm: `nvm install 22 && nvm use 22`
 - Or download from [nodejs.org](https://nodejs.org/)
 
 ### Generated images not appearing

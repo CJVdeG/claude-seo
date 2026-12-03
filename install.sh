@@ -12,7 +12,7 @@ main() {
     # This default MUST be bumped on every release. CI guard
     # (tests/test_manifest_consistency.py) enforces this matches plugin.json.
     # Override: CLAUDE_SEO_TAG=main bash install.sh
-    REPO_TAG="${CLAUDE_SEO_TAG:-v2.3.1}"
+    REPO_TAG="${CLAUDE_SEO_TAG:-v2.7.1}"
 
     echo "════════════════════════════════════════"
     echo "║   Claude SEO - Installer             ║"
@@ -95,7 +95,7 @@ main() {
         chmod +x "${SKILL_DIR}/hooks/"*.sh 2>/dev/null || true
         chmod +x "${SKILL_DIR}/hooks/"*.py 2>/dev/null || true
         # Manual installs copy hook files only; enforcement loads through the plugin manifest.
-        echo "  Note: hook enforcement requires plugin install (/plugin install ${REPO_URL}); manual hook copy is best-effort."
+        echo "  Note: hook enforcement requires a plugin install (/plugin marketplace add AgriciDaniel/claude-seo, then /plugin install claude-seo@agricidaniel-claude-seo); manual hook copy is best-effort."
     fi
 
     # Copy extensions (optional add-ons: dataforseo, banana)
@@ -141,10 +141,14 @@ main() {
     # idempotent: it consumes the plugin-root token, so a second pass matches
     # nothing. In a POSIX basic regular expression "$" is literal unless it ends
     # the expression, so ${CLAUDE_PLUGIN_ROOT} needs no escaping here.
+    # Reference paths are opened with the Read tool, which does not expand
+    # variables, so ${CLAUDE_PLUGIN_ROOT}/skills/ becomes the absolute path.
+    skills_root_esc=$(printf '%s' "${HOME}/.claude/skills/" | sed 's/[#&\\]/\\&/g')
     rewrite_doc() {
         local doc="$1" temp_doc
         temp_doc="${doc}.claude-seo-tmp"
-        sed -e 's#"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run#"$HOME/.claude/skills/seo/scripts/claude-seo" run#g' \
+        sed -e "s#\${CLAUDE_PLUGIN_ROOT}/skills/#${skills_root_esc}#g" \
+            -e 's#"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" run#"$HOME/.claude/skills/seo/scripts/claude-seo" run#g' \
             -e 's#"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" setup#"$HOME/.claude/skills/seo/scripts/claude-seo" setup#g' \
             -e 's#"${CLAUDE_PLUGIN_ROOT}/scripts/claude-seo" doctor#"$HOME/.claude/skills/seo/scripts/claude-seo" doctor#g' \
             "${doc}" > "${temp_doc}"
@@ -203,8 +207,7 @@ main() {
     echo "  2. Run commands:       /seo audit https://example.com"
     echo ""
     echo "Python deps location: ${SKILL_DIR}/requirements.txt"
-    echo "Inspect remote scripts before piping them to bash."
-    echo "To uninstall: curl -fsSL ${REPO_URL}/raw/main/uninstall.sh | bash"
+    echo "To uninstall: git clone --depth 1 --branch ${REPO_TAG} ${REPO_URL}.git && bash claude-seo/uninstall.sh"
 }
 
 main "$@"
